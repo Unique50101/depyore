@@ -1,0 +1,1 @@
+{"name":"depyore","version":"0.1.0","description":"Recover historical Python and Node project environments with Depyore","bin":{"depyore":"bin.cjs"},"files":["bin.cjs","README.md","LICENSE"],"license":"MIT","engines":{"node":">=18"},"repository":{"type":"git","url":"git+https://github.com/Unique50101/depyore.git"}}

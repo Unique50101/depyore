@@ -1,0 +1,22 @@
+name: Depyore Project Recovery Scan
+description: Identify runtime clues, dependency manifests and missing import candidates.
+branding:
+  icon: clock
+  color: purple
+inputs:
+  path:
+    description: Project directory
+    required: false
+    default: .
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      env:
+        TARGET: ${{ inputs.path }}
+      run: |
+        python -I -m pip install "$GITHUB_ACTION_PATH"
+        python -I -m depyore scan -- "$TARGET"
